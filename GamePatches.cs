@@ -29,29 +29,15 @@ namespace CardMarketApp
             return true;
         }
 
-        [HarmonyPatch(typeof(GenericSliderScreen), "OnPressChangePageButton")]
-        [HarmonyPrefix]
-        private static bool GenericOnPressChangePageButtonPrefix(GenericSliderScreen __instance, int index)
-        {
-            var market = __instance as CardMarketScreen;
-            if (market != null)
-            {
-                Plugin.Log.LogInfo($"[GamePatches] GenericSliderScreen.OnPressChangePageButton intercepted index={index}");
-                market.OnPressChangePageButton(index);
-                return false;
-            }
-            return true;
-        }
 
-        // CGameManager.Start fires when a save is loaded and the game world is ready.
-        // This is where EGO Shop creates its root GO - the scene hierarchy exists here.
+        
         [HarmonyPatch(typeof(CGameManager), "Awake")]
         [HarmonyPostfix]
         private static void OnGameManagerStartPostfix()
         {
             Plugin.Log.LogInfo("[CardMarketApp] CGameManager.Start - initializing CardMarketShop.");
 
-            // If shop manager doesn't exist yet, create it now that the scene is loaded
+            
             if (CardMarketShop.Instance == null)
             {
                 var root = new GameObject("[CardMarketApp]");
